@@ -4,8 +4,8 @@
   "description": "Leak detection and repair specialists serving Commerce City and Adams County, Colorado.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1E3A8A",
-  "theme_color": "#1E3A8A",
+  "background_color": "#f6f4ee",
+  "theme_color": "#14254a",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

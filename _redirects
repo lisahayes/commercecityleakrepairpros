@@ -1,0 +1,5 @@
+# Cloudflare Pages serves /slug/ from slug/index.html and adds the trailing slash itself.
+# The old North Beach page described a neighborhood that does not exist; it now points to the real Adams Heights page.
+/locations/north-beach-commerce-city /locations/adams-heights/ 301
+/locations/north-beach-commerce-city.html /locations/adams-heights/ 301
+/locations/north-beach-commerce-city/ /locations/adams-heights/ 301

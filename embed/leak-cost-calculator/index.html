@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leak Cost Calculator | Commerce City Leak Repair Pros</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://commercecityleakrepairpros.com/embed/leak-cost-calculator/">
+<link rel="stylesheet" href="/css/main.css"></head>
+<body class="embed"><main id="main-content" class="wrap"><div class="tool" id="tool"><h2>Estimate the cost</h2>
+<p>Choose the kind of leak:</p>
+<div class="chips" role="group" aria-label="Leak type"><button type="button" class="chip on" data-t="drip" aria-pressed="true">Dripping faucet</button>
+<button type="button" class="chip" data-t="toilet" aria-pressed="false">Running toilet</button><button type="button" class="chip" data-t="trickle" aria-pressed="false">Steady trickle</button>
+<button type="button" class="chip" data-t="irrigation" aria-pressed="false">Irrigation leak</button></div>
+<div class="field" id="t2-drip-x"><label for="drips">Drips per minute</label><input id="drips" type="number" inputmode="numeric" min="1" value="60"><span class="fhint">Count for 15 seconds and multiply by 4.</span></div>
+<div class="field" id="t2-toilet-x"><label for="tgpd">How bad is the toilet?</label><select id="tgpd"><option value="30">Slow silent leak (about 30 gal/day)</option><option value="200">Runs now and then (about 200 gal/day)</option><option value="480" selected>Runs constantly (about 480 gal/day)</option></select></div>
+<div class="field" id="t2-rate-x"><label for="gph" id="gph-l">Leak rate (gallons per hour)</label><input id="gph" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+<p class="box" id="t2-irr">Irrigation leaks run on top of normal summer watering and can push a bill into higher tiers. This estimate applies the tier schedule above a 7,000 gallon a month household baseline.</p>
+<div class="frow"><div class="field"><label for="fix">How many of these leaks?</label><input id="fix" type="number" inputmode="numeric" min="1" value="1"></div>
+<div class="field"><label for="winter">Is it January, February or March?</label><select id="winter"><option value="no">No</option><option value="yes">Yes</option></select></div></div>
+<button class="btn calc" id="go" type="button">Calculate the cost</button>
+<div class="out" id="out" aria-live="polite"><div class="out-hero"><div class="big" id="o-big"></div><div class="subs" id="o-subs"></div><div class="cost" id="o-cost"></div><div class="eq" id="o-eq"></div></div>
+<p class="box" id="t2-tier">Estimate uses the full tiered rate schedule because this much water can move the bill into higher tiers.</p>
+<div class="box winter" id="t2-winter"><h3>A winter leak can raise the sewer charge all year</h3><p>The flat monthly sewer charge is set from average use in January, February and March.</p><div class="table-wrap"><table><thead><tr><th>Average winter use (gal/month)</th><th>Flat monthly sewer charge</th></tr></thead><tbody><tr><td>0 to 999</td><td>$35.03 a month.</td></tr><tr><td>1,000 to 1,999</td><td>$42.07 a month.</td></tr><tr><td>2,000 to 2,999</td><td>$49.10 a month.</td></tr><tr><td>3,000 and over</td><td>$56.14 a month.</td></tr></tbody></table></div></div></div></div>
+<p class="tnote">Rates as of November 2026 from South Adams County Water and Sanitation District, estimate only, check your own bill. Water is $6.40 per 1,000 gallons in the first tier, with higher tiers above 11,999 gallons a month, and the flat sewer charge follows average January to March use.</p>
+<p class="tnote">Powered by <a href="https://commercecityleakrepairpros.com/leak-cost-calculator/" target="_blank" rel="noopener">Commerce City Leak Repair Pros</a>. Call <a href="tel:+13035523896">(303) 552-3896</a>.</p></main>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+function fmt(n){return n<10?n.toFixed(2):(n<100?n.toFixed(1):Math.round(n).toLocaleString());}
+function money(n){return '$'+Math.round(n).toLocaleString();}
+function show(id,on){var e=$(id);if(e)e.style.display=on?'block':'none';}
+function msg(t){var m=$('msg');if(m){m.textContent=t;}}
+
+var type='drip';
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+  type=b.getAttribute('data-t');
+  document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+  b.classList.add('on');b.setAttribute('aria-pressed','true');
+  show('t2-drip-x',type==='drip');show('t2-toilet-x',type==='toilet');show('t2-rate-x',type==='trickle'||type==='irrigation');show('t2-irr',type==='irrigation');
+  if(type==='irrigation'){$('gph').value='60';$('gph-l').textContent='Irrigation leak rate (gallons per hour)';}
+  if(type==='trickle'){$('gph').value='1';$('gph-l').textContent='Trickle rate (gallons per hour)';}
+});});
+function tiered(yr){
+  var tiers=[[11999,6.40],[17999,6.76],[29999,8.28],[45999,12.46],[Infinity,18.36]];
+  var base=7000,tot=base+yr/12,cost=0,prev=0;
+  for(var i=0;i<tiers.length;i++){var lim=tiers[i][0];var inb=Math.min(tot,lim)-Math.max(prev,base);if(inb>0)cost+=inb/1000*tiers[i][1];prev=lim;if(tot<=lim)break;}
+  return cost*12;
+}
+$('go').addEventListener('click',function(){
+  var gpd;
+  if(type==='drip'){gpd=(parseFloat($('drips').value)||60)*1440/15140;}
+  else if(type==='toilet'){gpd=parseFloat($('tgpd').value)||480;}
+  else{gpd=(parseFloat($('gph').value)||1)*24;}
+  gpd*=Math.max(1,parseInt($('fix').value)||1);
+  var mo=gpd*30.44,yr=gpd*365,big=type==='irrigation'||mo>8000;
+  var cy=big?tiered(yr):yr/1000*6.40;
+  show('out',true);show('t2-tier',big);show('t2-winter',$('winter').value==='yes');
+  $('o-big').textContent=money(cy/12)+' per month';
+  $('o-subs').innerHTML='<span>'+fmt(gpd)+' gal/day</span><span>'+fmt(mo)+' gal/month</span><span>'+fmt(yr)+' gal/year</span>';
+  $('o-cost').textContent='About '+money(cy)+' a year in water.';
+  $('o-eq').textContent='That is roughly '+Math.round(yr/50).toLocaleString()+' bathtubs of water a year.';
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+});
+})();
+</script></body></html>
